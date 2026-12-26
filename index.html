@@ -24,7 +24,7 @@
    10초 넘게 논 뒤(ok)에 표시 없이 끝난 것은 세지 않는다. 앱이 창을 그냥 닫은 것과 가릴 수 없어서다.
    lv는 잘 돌아도 그대로 둔다. 지우면 다음번에 원래대로 열려서 또 꺼진다. 새 판이 나오거나 ‘원래대로 다시 열기’를 누르면 지운다 */
 (() => {
-  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = 'aacf516', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
+  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = 'f9832a7', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
   const write = () => { if (can && !gone) try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { can = false; } };
   try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) { try { localStorage.getItem(KEY); } catch (x) { can = false; } }
   const obj = x => (x && typeof x === 'object' ? x : null), old = obj(r) || {}, cutOff = !!old.st && old.st !== 'wait' && !!(old.bad || !old.clean && !old.hid); r = old.b === BUILD ? old : { st:'ok', clean:1, lv:0 };
@@ -3203,7 +3203,7 @@ const GAME = (() => {
     /* board는 화면을 다 덮는 카드(수첩, 추리표, 지목, 가이드). 닫기는 늘 같은 자리에 따로 둔다 */
     const x = !lock || back ? mk('닫기', close, 'x') : null; if (x && !full) f.append(x); if (f.children.length) (full ? m.firstChild : m).append(f); if (x && full) m.append(x);
     SND.one(title === '수첩' ? 'page' : 'card_open'); root.classList.toggle('covered', full); root.classList.toggle('half', cls.startsWith('wide'));
-    m.style.display = 'block'; m.style.transform = ''; m.scrollTop = 0; menu = { lock, cls, title }; openedAt = at; backTo = back; LINK.setOpen(at); menuW = m.offsetWidth; menuH = m.offsetHeight; menuTf = ''; stick(); if (byKey) m.querySelector('button:not(:disabled)')?.focus();
+    m.style.display = 'block'; m.style.transform = ''; m.scrollTop = 0; menu = { lock, cls, title }; openedAt = at; backTo = back; LINK.setOpen(at); placeCoach(); menuW = m.offsetWidth; menuH = m.offsetHeight; menuTf = ''; stick(); if (byKey) m.querySelector('button:not(:disabled)')?.focus();
   }
   function shut(){ if (!menu) return; const id = openedAt, m = $('#menu'), had = m.contains(document.activeElement); m.style.display = 'none'; m.innerHTML = ''; root.classList.remove('covered', 'half'); menu = null; openedAt = null; backTo = null; LINK.setOpen(null); ticks(); if (had && byKey && id) document.querySelector(`#spots [data-t="${id}"]`)?.focus(); }
   function close(){ const b = backTo; if (menu?.lock && !b) return; SND.one('card_close'); shut(); if (b) b(); else draw(); }
@@ -3308,20 +3308,23 @@ const GAME = (() => {
   function setAim(g){
     let id = null, btn = null; const h = g.highlight[0];
     if (h && shown.phase === 'play' && learning(g)){ id = h.target; if (h.action.type === 'drop') btn = dropB; else if (id.startsWith('z_') && zv !== 'planet') btn = B.b_view; else if (id.startsWith('b_')) btn = phone.matches && id === 'b_accuse' ? B.b_sheet : B[id]; }
-    aim = id && { id, btn, r:null }; aimKey = '';
+    aim = id && { id, btn, r:null };
   }
+  /* aimKey는 지금 화면에 놓인 자리다. 빈 글이면 꺼져 있다는 뜻이니 다른 데서 지우지 않는다. 지우면 끌 차례에 ‘이미 꺼져 있다’로 보고 고리가 남는다.
+     draw() 끝과 card()에서 바로 부르고, 카메라를 따라가는 것만 장면(onPlace)이 부른다 */
   function placeCoach(){
     let x, y, w, h, key = ''; const a = aim && !menu && !talking && !busy && !LINK.going && zv !== 'focus' ? aim : null;
     if (a && a.btn){ a.r ||= a.btn.getBoundingClientRect(); w = a.r.width + 18; h = a.r.height + 6; x = a.r.left + a.r.width/2; y = a.r.top + a.r.height/2; if (a.r.width) key = 'b'; }
     else if (a){ const t = LINK.at(a.id); if (t){ x = t.x; y = t.y; w = h = 46; key = 's'; } }
-    if (key) key += [x, y, w, h, innerWidth].map(v => v.toFixed(0)).join(); if (key === aimKey) return; aimKey = key; coach.classList.toggle('on', !!key); if (!key) return;
+    if (key) key += [x, y, w, h, innerWidth].map(v => v.toFixed(0)).join(); if (key === aimKey) return; aimKey = key; coach.classList.toggle('on', !!key); if (!key){ calm(); return; }
     tipW ||= tip.offsetWidth; const low = y - h/2 < 90; coach.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; ring.style.cssText = `width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;border-radius:${a.btn ? 8 : 40}px`;
     coach.classList.toggle('low', low); tip.style.top = `${low ? h/2 + 14 : -h/2 - 50}px`; tip.style.left = `${(clamp(x, tipW/2 + 10, innerWidth - tipW/2 - 10) - x - tipW/2).toFixed(1)}px`; tip.style.setProperty('--ax', `${(tipW/2 - (clamp(x, tipW/2 + 10, innerWidth - tipW/2 - 10) - x)).toFixed(1)}px`);
   }
   /* 12초 동안 아무것도 누르지 않으면 한 번 더 눈에 띄게 */
-  function rouse(){ coach.classList.remove('again'); $('#now').classList.remove('again'); clearTimeout(idleT); idleT = setTimeout(() => { if (shown.phase === 'play' && aim && !menu){ coach.classList.add('again'); $('#now').classList.add('again'); } }, 12000); }
+  function calm(){ coach.classList.remove('again'); $('#now').classList.remove('again'); }
+  function rouse(){ calm(); clearTimeout(idleT); idleT = setTimeout(() => { if (aimKey){ coach.classList.add('again'); $('#now').classList.add('again'); } }, 12000); }
   for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, rouse, true);
-  addEventListener('resize', () => { aimKey = ''; if (aim) aim.r = null; });
+  const remeasure = () => { if (aim) aim.r = null; }; addEventListener('resize', remeasure); document.fonts?.addEventListener?.('loadingdone', remeasure);   // 단추 크기가 바뀔 수 있는 때
   let lastNow = '';
   function flash(now){ if (now === lastNow) return; lastNow = now; if (!reduce) $('#now').animate([{ transform:'translateX(0)' }, { transform:'translateX(9px)', filter:'brightness(1.7)' }, { transform:'translateX(0)' }], { duration:620, easing:'ease-out' }); }
 
@@ -3393,6 +3396,7 @@ const GAME = (() => {
     for (const c of ['blue', 'white']) if (!busy) LINK.placeDetective(c, s.det[c].zone);
     SND.scene({ color:col, view:zv, zone:zoneNow(), music:s.phase === 'final' || play && menu?.title === '지목' ? 'm_final' : play ? 'm_play' : null });
     for (const it in ITEMS){ const h = ['blue', 'white'].find(c => s.det[c].inv.includes(it)), z = Object.keys(s.ground).find(z => s.ground[z].includes(it)); LINK.setItem(it, h ? { hand:h } : z ? { zone:z } : null); }
+    placeCoach();   // 단추를 보이고 감춘 뒤라 지금 모습 그대로 잰다
   }
   LINK.onPick((id, key) => { if (!ready || busy || cut) return; byKey = !!key; if (id && !story && !page.cls){ through(() => press(id)); return; } if (menu){ close(); return; } if (talking && !page.cls) next(); }); LINK.onPlace(() => { stick(); placeCoach(); });
   LINK.onHover(id => { if (menu) return; const p = id && zv === 'planet' && shown.phase === 'play' && planet(shown).find(p => p.id === id); ticks(p && p.ok && !p.here ? p.cost : 0); });
