@@ -2,8 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>사라진 교대 일지</title>
-<meta name="claude:search" content="하루가 48시간인 작은 행성에서 사라진 교대 일지를 찾는 추리게임. 파랑사람이 깨면 하양사람이 돌이 되고, 두 탐정이 교대로 깨어나 여섯 구역을 다니며 묻고 살핀다. 네 번의 교대 안에 누가, 언제, 어디에 숨겼는지 지목한다.">
+<title>당신이 돌이 된 사이에</title>
+<meta name="claude:search" content="하루가 48시간인 행성의 추리게임. 서로 만난 적 없는 두 탐정이 번갈아 깨어나 한 사건을 푼다. 깨어 있는 쪽에게 묻고 돌이 된 쪽의 석상을 살펴, 네 번의 교대 안에 누가, 언제, 어디에 숨겼는지 지목한다. 사건 3개, 설치 없이 브라우저에서.">
+<meta name="description" content="하루가 48시간인 행성의 추리게임. 서로 만난 적 없는 두 탐정이 번갈아 깨어나 한 사건을 푼다. 깨어 있는 쪽에게 묻고 돌이 된 쪽의 석상을 살펴, 네 번의 교대 안에 누가, 언제, 어디에 숨겼는지 지목한다. 사건 3개, 설치 없이 브라우저에서.">
+<meta name="author" content="Frogrim">
+<meta property="og:type" content="website">
+<meta property="og:title" content="당신이 돌이 된 사이에">
+<meta property="og:description" content="서로 만난 적 없는 두 탐정이 번갈아 깨어나 한 사건을 푼다. 하루가 48시간인 행성의 추리게임.">
+<meta property="og:url" content="https://frogrim.github.io/while-you-were-stone/">
+<meta property="og:image" content="https://frogrim.github.io/while-you-were-stone/og.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 /* 장면보다 먼저 도는 작은 기록장. 지난번에 어디서 꺼졌는지 보고 얼마나 가볍게 열지 정한다.
@@ -15,7 +24,7 @@
    10초 넘게 논 뒤(ok)에 표시 없이 끝난 것은 세지 않는다. 앱이 창을 그냥 닫은 것과 가릴 수 없어서다.
    lv는 잘 돌아도 그대로 둔다. 지우면 다음번에 원래대로 열려서 또 꺼진다. 새 판이 나오거나 ‘원래대로 다시 열기’를 누르면 지운다 */
 (() => {
-  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = '09c1075', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
+  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = 'aacf516', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
   const write = () => { if (can && !gone) try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { can = false; } };
   try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) { try { localStorage.getItem(KEY); } catch (x) { can = false; } }
   const obj = x => (x && typeof x === 'object' ? x : null), old = obj(r) || {}, cutOff = !!old.st && old.st !== 'wait' && !!(old.bad || !old.clean && !old.hid); r = old.b === BUILD ? old : { st:'ok', clean:1, lv:0 };
@@ -174,13 +183,15 @@ button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-rad
 /* 시작 화면. 불러오는 화면이 그대로 바뀐 것이라 장면은 이 뒤에서 아무것도 하지 않는다. 장면이 예약해 둔 ‘#load 감추기’를 이긴다 */
 #lgate{display:none}:root.gate #load{display:grid!important;opacity:1!important;transition:none}:root.lift #load:not(.stop){display:grid!important;opacity:0!important;transition:opacity .5s!important;pointer-events:none}
 #load.ready{place-content:stretch;padding:0;cursor:pointer;color:#f1e8d6}#load.ready>:not(#lgate,#ldev:not([hidden])){display:none}#load.ready #lgate{display:grid;grid-template-rows:1fr auto auto 1fr auto auto;justify-items:center;padding:0 20px max(9vh,56px);animation:comein .9s ease-out}
-#lgate h1{grid-row:2;margin:0;font:800 min(10.4vw,64px)/1.3 var(--display);letter-spacing:.02em}#load #lgate p{grid-row:3;margin-top:8px;font-size:18px;opacity:.8}
+#lgate h1{grid-row:2;margin:0;font:800 min(10.4vw,64px)/1.3 var(--display);letter-spacing:.02em}#lgate h1 span{display:inline-block}   /* 좁으면 ‘당신이’ 뒤에서만 꺾인다 */
+#load #lgate p{grid-row:3;margin-top:8px;font-size:18px;opacity:.8}
 #lgate button{cursor:pointer}#cine-start{grid-row:5;min-width:min(64vw,260px);min-height:58px;font:600 21px/1.3 var(--body);color:#221503;background:#ffd27e;border-radius:30px}#cine-start:hover{background:#ffdf9f}
 #load-snd{grid-row:6;display:flex;gap:9px;align-items:center;justify-content:center;min-width:140px;min-height:48px;margin-top:12px;font:500 16px/1 var(--body);color:#d8ccb6}#load-snd .x{display:none}#load-snd.off .x{display:inline!important}.nosnd #load-snd{visibility:hidden}
 @media (max-height:480px){#load.ready #lgate{padding-bottom:20px}#lgate h1{font-size:40px}#cine-start{min-height:48px}}
 #b-snd,#cine-snd{display:grid;grid-auto-flow:column;gap:7px;place-items:center;place-content:center;color:inherit}#b-snd .x,#cine-snd .x,.off .w{display:none}#b-snd.off .x,#cine-snd.off .x{display:inline!important}
 #b-snd{position:fixed;right:124px;top:134px;width:44px;height:38px;padding:0;border:1px solid var(--lamp);border-radius:20px;background:rgba(8,10,14,.6)}#b-snd.off{opacity:.75}.white #b-snd{background:rgba(244,244,238,.8)}
 #cine-snd{position:absolute;right:136px;top:calc(var(--top)/2 - 22px);min-width:44px;height:44px;padding:0 10px;font:500 15px/1 var(--body);color:#f1e8d6;border:1px solid rgba(241,232,214,.5);border-radius:22px;background:rgba(5,6,9,.6);transition:opacity .3s}#cine-snd span{display:none}#cine-snd.ask span,#cine-snd.off span{display:inline}#cine-snd.ask{border-color:#ffd27e}#cine.out #cine-snd{opacity:0}.nosnd #b-snd,.nosnd #cine-snd,.nosnd #menu .sound{display:none}
+#menu .took{margin:12px 0 0;font:600 14px/1.4 var(--body);color:var(--lamp)}.white #menu .took{color:inherit}
 /* 사건 고르기 */
 #menu.board button.case{display:grid;max-width:760px;grid-template-columns:1fr auto;gap:3px 16px;align-items:center;width:100%;margin:0 0 12px;padding:14px 16px;white-space:normal;text-align:left;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.04)}.white #menu .case{background:rgba(0,0,0,.04)}
 #menu .case small{font:500 14px/1.4 var(--body);color:var(--dim)}#menu .case b{grid-column:1;font:600 20px/1.4 var(--body)}#menu .case span{grid-column:1;font:400 16px/1.5 var(--body)}#menu .case em{grid-column:2;grid-row:1/4;display:grid;justify-items:end;gap:2px;font:500 15px/1.4 var(--body);color:var(--dim);white-space:nowrap}#menu .case em i{font:400 14px/1.4 var(--body)}#menu .case em.on{color:var(--lamp)}#menu .case em.done{color:var(--ink)}#menu .case.here{border-color:var(--lamp)}#menu .case:hover{border-color:var(--lamp)}
@@ -374,7 +385,7 @@ button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-rad
 <style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
 </head>
 <body>
-<canvas id="c" tabindex="-1" aria-label="사라진 교대 일지의 무대"></canvas>
+<canvas id="c" tabindex="-1" aria-label="게임 무대"></canvas>
 <section class="hud" id="goal"><h1></h1>
 <button id="slots" type="button" aria-label="추리표 열기"></button><div id="now"><b>지금 할 일</b><p id="hint" aria-live="polite"></p><p id="note"></p></div></section>
 <section class="hud" id="time"><div class="n">교대까지 <b id="left"></b>시간</div><div id="ticks" aria-hidden="true"></div><small id="who"></small></section>
@@ -388,7 +399,7 @@ button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-rad
 <nav class="hud" id="tools2"><button id="b-q"></button><button id="b-perf">계기판 (P)</button></nav>
 <div class="hud" id="perf"><div id="ptext"></div><div class="row" id="pq"></div><div class="row"><button id="b-raw" aria-pressed="false">최적화 끄고 비교하기 (많이 느려진다)</button></div><div class="row"><button id="b-keep" aria-pressed="false">화면 보관 끄고 비교하기 (지난 판 방식)</button></div></div>
 <div id="cine" hidden><i class="bar top"></i><i class="bar low"></i><div id="cap" aria-live="polite"><p></p><p></p></div><div id="ctitle"><b>사라진 교대 일지</b><span>누가, 언제, 어디에 숨겼을까</span></div><p id="cprep" hidden></p><small>화면을 누르면 다음</small><button id="cine-snd" type="button"></button><button id="cine-skip" type="button">건너뛰기</button></div>
-<div id="load"><p id="ltext">불러오는 중</p><div id="bar"><i></i></div><p id="lnote" hidden></p><p id="lwhere" hidden></p><p id="ldev" hidden></p><pre id="lerr" hidden></pre><div id="lgate"><h1>사라진 교대 일지</h1><p>누가, 언제, 어디에 숨겼을까</p><button id="cine-start" type="button">시작</button><button id="load-snd" type="button"></button></div><button id="lagain" type="button" hidden>다시 열기</button></div>
+<div id="load"><p id="ltext">불러오는 중</p><div id="bar"><i></i></div><p id="lnote" hidden></p><p id="lwhere" hidden></p><p id="ldev" hidden></p><pre id="lerr" hidden></pre><div id="lgate"><h1>당신이 <span>돌이 된 사이에</span></h1><p>누가, 언제, 어디에 숨겼을까</p><button id="cine-start" type="button">시작</button><button id="load-snd" type="button"></button></div><button id="lagain" type="button" hidden>다시 열기</button></div>
 <script>window.__BOOT.paint();</script>
 
 <script type="module">
@@ -3103,7 +3114,25 @@ const GAME = (() => {
   const setCase = id => { caseId = id; ({ STORY, ITEMS, SAVE_KEY, SAY } = CORE.book(id)); try { localStorage.setItem(LAST, String(id)); } catch (e) {} };
   let state = CORE.newGame(caseId), shown = state, zv = 'zone', queue = [], after = null, talking = false, story = false, menu = null, busy = false, autoT = 0, page = {}, moved = false, ready = false, byKey = false;
   const read = (id = caseId) => { try { return localStorage.getItem(CORE.book(id).SAVE_KEY); } catch (e) { return mem[id] || null; } };   // 저장이 막힌 곳에서는 여는 동안만 기억한다
-  const save = () => { const t = mem[caseId] = CORE.serialize(state); try { localStorage.setItem(SAVE_KEY, t); } catch (e) {} };
+  const save = () => { const t = mem[caseId] = CORE.serialize(state); try { localStorage.setItem(SAVE_KEY, t); } catch (e) {} clock.write(); };
+  /* 걸린 시간. 규칙의 저장과 따로 두고, 재는 타이머 없이 시각만 적어 두었다가 누를 때와 저장할 때 더한다.
+     시작 화면을 지났고, 결과 전이고, 창이 보일 때만 흐른다. 한 번 누른 뒤 다음에 누를 때까지는 180초까지만 센다.
+     whole은 맨 처음부터 잰 사건인지. 아니면 결과 화면에 보이지 않는다 */
+  const clock = (() => {
+    const KEY = 'pahayang-time-v1', IDLE = 180000, all = {}; let id = 0, ms = 0, whole = false, on = false, last = 0, left_ = 0;
+    try { const o = JSON.parse(localStorage.getItem(KEY)); for (const k in o) if (CORE.CASES[k] && o[k] && o[k].s >= 0 && o[k].s < 1e7) all[k] = { s:+o[k].s, whole:o[k].whole === true }; } catch (e) {}
+    const flows = () => on && state.phase !== 'end' && !document.hidden, tick = () => { const n = performance.now(); if (last && flows()){ const d = Math.min(n - last, left_); ms += d; left_ -= d; } last = flows() ? n : 0; };
+    const write = () => { if (!id) return; all[id] = { s:Math.round(ms/100)/10, whole }; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} };
+    const input = () => { tick(); left_ = IDLE; }, rest = () => { if (last){ const n = performance.now(), d = on && state.phase !== 'end' ? Math.min(n - last, left_) : 0; ms += d; left_ -= d; last = 0; write(); } };
+    for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, input, { capture:true, passive:true });
+    document.addEventListener('visibilitychange', () => (document.hidden ? rest() : tick())); addEventListener('pagehide', rest); addEventListener('pageshow', tick);
+    return { tick, write,
+      /* 사건을 연다. 저장이 없으면 처음부터고, 저장은 있는데 잰 기록이 없으면 예전 판에서 하던 것이다 */
+      open(c, kept){ id = c; const r = kept && all[c]; ms = r ? r.s*1000 : 0; whole = r ? r.whole : state.phase === 'intro'; left_ = IDLE; last = 0; tick(); },
+      go(){ on = true; input(); }, zero(){ ms = 0; whole = true; left_ = IDLE; last = 0; tick(); },
+      time(){ tick(); return { s:Math.round(ms/100)/10, whole }; },
+      line(){ if (!whole) return ''; const m = ms/60000; return `<p class="took">걸린 시간 ${m < 1 ? '1분 미만' : Math.round(m) + '분'}</p>`; } };
+  })();
   const mk = (html, on, cls = '', off = false) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; b.className = cls; b.disabled = off; b.onclick = e => { e.stopPropagation(); byKey = e.detail === 0; const n = SND.calls; on(); if (SND.calls === n) SND.one('ui_tap'); }; return b; };
   const put = (el, html) => { if (el.__h !== html){ el.__h = html; el.innerHTML = html; } };
   const ro = w => { const j = (w.charCodeAt(w.length-1) - 0xac00) % 28; return w + (j && j !== 8 ? '으로' : '로'); };
@@ -3143,7 +3172,7 @@ const GAME = (() => {
   async function act(a){
     const was = me(state).zone, who = active(state), r = run(state, a), from = openedAt; shut();
     if (!r.ok){ SND.one('deny'); say([r.why]); return; }
-    noise(a, r); state = r.state; save(); shown = r.mid || state;
+    noise(a, r); clock.tick(); state = r.state; if (a.type === 'restart') clock.zero(); save(); shown = r.mid || state;
     const settle = () => {
       shown = state;
       if (r.ask) askShift(true);
@@ -3251,7 +3280,7 @@ const GAME = (() => {
     for (const b of $('#menu').querySelectorAll('button.cell, button.chip')){ if (b === me) continue; const [u, v] = mid(b), along = (u-x)*D[0] + (v-y)*D[1], off = Math.abs((u-x)*D[1]) + Math.abs((v-y)*D[0]); if (along < 4 || D[0] && off > 12) continue; const d = along + off*1.5; if (d < bd){ bd = d; best = b; } } best?.focus(); });
   function finish(reveal = false, fresh = false){
     const e = CORE.ending(state, reveal); if (fresh) SND.one(state.result.ok ? 'm_win' : 'm_lose', { wait:.9, late:3000 }); LINK.setHour(state.hour); if (LINK.zone !== 'plaza' || LINK.view !== 'zone') toZone('plaza');
-    card(e.verdict, `<p><small>${e.when}</small></p><p>지목: ${e.said}</p>${e.truth ? `<p>실제: ${e.truth}</p>` : ''}${e.story.map(p => `<p>${p}</p>`).join('')}`, [], { cls:'wide end', foot:[...(e.canReveal ? [mk('진상 보기', () => finish(true), 'main')] : []), mk('다른 사건', () => openCases(() => finish(reveal)), 'alt'), mk('처음부터 다시', () => act({ type:'restart' }), 'x')] }); draw();
+    card(e.verdict, `<p><small>${e.when}</small></p><p>지목: ${e.said}</p>${e.truth ? `<p>실제: ${e.truth}</p>` : ''}${e.story.map(p => `<p>${p}</p>`).join('')}${clock.line()}`, [], { cls:'wide end', foot:[...(e.canReveal ? [mk('진상 보기', () => finish(true), 'main')] : []), mk('다른 사건', () => openCases(() => finish(reveal)), 'alt'), mk('처음부터 다시', () => act({ type:'restart' }), 'x')] }); draw();
   }
   /* 사건 고르기. 저마다 따로 저장되니 하던 사건은 그대로 남는다. 제목과 소개는 CORE.caseList가 준다 */
   function openCases(back){
@@ -3260,8 +3289,8 @@ const GAME = (() => {
     card('사건 고르기', '<p class="lead">하던 사건은 그대로 남는다. 언제든 돌아와 이어 할 수 있다.</p>', CORE.caseList(saves).map(c => { const [a, b] = how(c.progress), here = c.id === caseId, el = mk(`<small>사건 ${c.id}${here ? ' · 지금 여기' : ''}</small><b>${c.title}</b><span>${c.line}</span><em class="${a === none ? '' : a === doing ? 'on' : 'done'}">${a}${b ? `<i>${b}</i>` : ''}</em>`, () => (here ? close() : openCase(c.id)), 'case' + (here ? ' here' : '')); el.dataset.case = c.id; if (here) el.setAttribute('aria-current', 'true'); return el; }), { cls:'board', back });
   }
   function openCase(id){
-    if (busy || cut || id === caseId) return; shut(); queue = []; after = null; story = false; hush(); pickNow = null; only = null; setCase(id); chalk(); BOOT.mark('사건 ' + id);
-    const kept = CORE.restore(read(), id); state = shown = kept || CORE.newGame(id); LINK.setHour(state.hour); LINK.setShift(state.phase === 'final' ? 'blue' : active(state), false); toZone();
+    if (busy || cut || id === caseId) return; clock.tick(); clock.write(); shut(); queue = []; after = null; story = false; hush(); pickNow = null; only = null; setCase(id); chalk(); BOOT.mark('사건 ' + id);
+    const kept = CORE.restore(read(), id); state = shown = kept || CORE.newGame(id); clock.open(id, !!kept); LINK.setHour(state.hour); LINK.setShift(state.phase === 'final' ? 'blue' : active(state), false); toZone();
     if (state.phase === 'intro') begin(true, true); else if (state.phase === 'final') openAccuse(); else if (state.phase === 'end') finish(); else if (left(state) === 0) askShift(true); else say([resume()]); draw();
   }
   /* 가이드: 첫 이야기 끝, ‘가이드’ 단추, 이어 하기에서 같은 글을 쓴다. 시간과 횟수는 규칙 숫자에서 읽는다 */
@@ -3325,7 +3354,7 @@ const GAME = (() => {
   function gate(then){
     const l = $('#load'); if (l.classList.contains('stop')) return; if (loops) running = false; gated = true; l.className = 'ready'; BOOT.mark('시작 화면'); BOOT.stage('wait'); SND.reel('gate');
     const off = () => { l.onclick = null; removeEventListener('keydown', key, true); }, key = e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && document.activeElement !== $('#load-snd')){ e.preventDefault(); e.stopPropagation(); go(); } };
-    const go = () => { if (!gated || !l.classList.contains('ready')) return; gated = false; off(); BOOT.mark('시작 누름'); BOOT.stage('cine'); root.classList.replace('gate', 'lift'); const t0 = performance.now();
+    const go = () => { if (!gated || !l.classList.contains('ready')) return; gated = false; off(); clock.go(); BOOT.mark('시작 누름'); BOOT.stage('cine'); root.classList.replace('gate', 'lift'); const t0 = performance.now();
       setTimeout(() => { root.classList.remove('lift'); if (l.classList.contains('ready')){ l.className = ''; l.style.display = 'none'; } }, 620);
       /* 걷히는 동안 음악이 준비되면 첫 화면과 같이 나간다. 0.6초를 넘기면 기다리지 않는다 */
       const roll = () => { const t = performance.now() - t0; if (t < 420 || t < 600 && !SND.primed){ setTimeout(roll, 16); return; } if (l.classList.contains('stop')) return; if (loops){ running = true; if (!looping) requestAnimationFrame(loop); } then(); }; roll(); };
@@ -3373,17 +3402,17 @@ const GAME = (() => {
 
   /* 장면이 준비되면 부른다. 넘겨받은 상태(핫 리로드) → 저장 → 새 사건 순서로 이어 간다 */
   function start(data){
-    const hot = CORE.restore(data); if (hot) setCase(CORE.book(hot).id); const kept = hot || CORE.restore(read(), caseId); state = shown = kept || CORE.newGame(caseId); ready = true; chalk(); BOOT.mark('장면 준비됨'); LINK.setHour(state.hour);
+    const hot = CORE.restore(data); if (hot) setCase(CORE.book(hot).id); const kept = hot || CORE.restore(read(), caseId); state = shown = kept || CORE.newGame(caseId); ready = true; clock.open(caseId, !!kept); chalk(); BOOT.mark('장면 준비됨'); LINK.setHour(state.hour);
     const play = state.phase === 'play'; LINK.setShift(state.phase === 'final' ? 'blue' : active(state), false); zv = 'zone';
     for (const c of ['blue', 'white']) LINK.placeDetective(c, state.det[c].zone);
     const first = LINK.setView('zone', zoneNow(), { dur:zoneNow() === 'plaza' ? 2.6 : 2 });
     if (state.phase === 'intro') begin(!kept); else if (state.phase === 'final') openAccuse(); else if (state.phase === 'end') finish();
     else if (left(state) === 0) askShift(true); else { BOOT.mark('이어 하기'); say([resume()]); }
     /* 여기까지 왔으면 무대는 섰다. 오프닝이 있으면 준비부터 오프닝 단계로 치고, 없으면 첫 화면이 나올 때부터 게임이다 */
-    if (!kept && theCine()) BOOT.stage('cine'); else { const up = () => (window.__look ? BOOT.stage('game') : setTimeout(up, 50)); up(); }
+    if (!kept && theCine()) BOOT.stage('cine'); else { const up = () => (window.__look ? (BOOT.stage('game'), clock.go()) : setTimeout(up, 50)); up(); }
     draw(); rouse(); return !kept && theCine()?.prewarm ? first.then(() => theCine().prewarm()).catch(e => console.error(e)) : first;
   }
-  window.__game = { get gate(){ return gated; }, get state(){ return state; }, get shown(){ return shown; }, get view(){ return zv; }, get busy(){ return busy; }, get talking(){ return talking; }, get cine(){ return cut ? { said:[...said] } : null; }, get said(){ return [...said]; }, guide:() => guide(shown, { view:zv === 'planet' ? 'planet' : 'zone' }), act };   // 시험용 고리
+  window.__game = { time:clock.time, get gate(){ return gated; }, get state(){ return state; }, get shown(){ return shown; }, get view(){ return zv; }, get busy(){ return busy; }, get talking(){ return talking; }, get cine(){ return cut ? { said:[...said] } : null; }, get said(){ return [...said]; }, guide:() => guide(shown, { view:zv === 'planet' ? 'planet' : 'zone' }), act };   // 시험용 고리
   return { start, get state(){ return state; } };
 })();
 const press = id => pickFn(id, false), act = a => window.__game.act(a);
