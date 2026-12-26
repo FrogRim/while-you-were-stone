@@ -1,0 +1,367 @@
+{
+ "version": 1,
+ "bytes": 3925509,
+ "rule": "loop/music은 start~end가 정확히 한 바퀴로 되도는 소리다. 가장 쉬운 길: AudioBufferSourceNode.loop=true, loopStart=start, loopEnd=end, 재생은 offset=start부터(짧은 페이드 인). xfade로 이을 때는 선형(equal-gain) 곡선을 쓴다. 새 소리를 T-xfade에 offset=start-xfade로 켜고 T까지 0→1, 옛 소리는 1→0. m_open_a/b/c: 72BPM 3/4, 한 마디 2.5초. start에서 센 2.5초 눈금 T에서 위 방법으로 다음 토막으로 넘어간다. m_open_end는 T에 offset 0으로 켜고 옛 토막을 T부터 1초에 걸쳐 끈다.",
+ "cues": {
+  "amb_blue": {
+   "file": "amb_blue.mp3",
+   "kind": "loop",
+   "sec": 24.1,
+   "gain": 0.8,
+   "loop": {
+    "start": 1.05,
+    "end": 23.05,
+    "xfade": 1.0
+   },
+   "note": "파랑 시간의 행성. 낮은 바람과 멀리 있는 등불의 기운",
+   "hz": 24000
+  },
+  "amb_white": {
+   "file": "amb_white.mp3",
+   "kind": "loop",
+   "sec": 24.1,
+   "gain": 0.8,
+   "loop": {
+    "start": 1.05,
+    "end": 23.05,
+    "xfade": 1.0
+   },
+   "note": "하양 시간의 행성. 마르고 고운 공기, 속 빈 울림, 잔 돌 부스러기",
+   "hz": 44100
+  },
+  "z_plaza": {
+   "file": "z_plaza.mp3",
+   "kind": "loop",
+   "sec": 16.1,
+   "gain": 0.45,
+   "loop": {
+    "start": 1.05,
+    "end": 15.05,
+    "xfade": 1.0
+   },
+   "note": "광장. 등불 타는 소리, 등을 매단 사슬, 돌바닥에 구르는 모래",
+   "hz": 44100
+  },
+  "z_light": {
+   "file": "z_light.mp3",
+   "kind": "loop",
+   "sec": 18.1,
+   "gain": 0.5,
+   "loop": {
+    "start": 1.05,
+    "end": 17.05,
+    "xfade": 1.0
+   },
+   "note": "등대. 먼 물결과 렌즈를 돌리는 톱니",
+   "hz": 44100
+  },
+  "z_market": {
+   "file": "z_market.mp3",
+   "kind": "loop",
+   "sec": 17.1,
+   "gain": 0.55,
+   "loop": {
+    "start": 1.05,
+    "end": 16.05,
+    "xfade": 1.0
+   },
+   "note": "시장. 화덕 불과 좌판 천",
+   "hz": 44100
+  },
+  "z_tower": {
+   "file": "z_tower.mp3",
+   "kind": "loop",
+   "sec": 19.1,
+   "gain": 0.5,
+   "loop": {
+    "start": 1.05,
+    "end": 18.05,
+    "xfade": 1.0
+   },
+   "note": "종탑. 높은 바람, 줄과 나무의 삐걱임",
+   "hz": 44100
+  },
+  "z_well": {
+   "file": "z_well.mp3",
+   "kind": "loop",
+   "sec": 18.1,
+   "gain": 0.5,
+   "loop": {
+    "start": 1.05,
+    "end": 17.05,
+    "xfade": 1.0
+   },
+   "note": "우물. 물방울과 깊은 울림",
+   "hz": 24000
+  },
+  "z_orchard": {
+   "file": "z_orchard.mp3",
+   "kind": "loop",
+   "sec": 18.1,
+   "gain": 0.5,
+   "loop": {
+    "start": 1.05,
+    "end": 17.05,
+    "xfade": 1.0
+   },
+   "note": "과수원. 마른 잎과 가지",
+   "hz": 44100
+  },
+  "planet": {
+   "file": "planet.mp3",
+   "kind": "loop",
+   "sec": 22.1,
+   "gain": 0.7,
+   "loop": {
+    "start": 1.05,
+    "end": 21.05,
+    "xfade": 1.0
+   },
+   "note": "멀리서 본 작은 행성. 넓고 조용함",
+   "hz": 44100
+  },
+  "m_open_a": {
+   "file": "m_open_a.mp3",
+   "kind": "music",
+   "sec": 22.1,
+   "gain": 0.9,
+   "loop": {
+    "start": 1.05,
+    "end": 21.05,
+    "xfade": 1.0
+   },
+   "note": "오프닝 1 행성 소개. 72BPM 3/4, 한 마디 2.5초, 8마디. 파랑이 묻고 하양이 답한다",
+   "hz": 24000
+  },
+  "m_open_b": {
+   "file": "m_open_b.mp3",
+   "kind": "music",
+   "sec": 22.1,
+   "gain": 0.9,
+   "loop": {
+    "start": 1.05,
+    "end": 21.05,
+    "xfade": 1.0
+   },
+   "note": "오프닝 2 교대와 석상. 72BPM 3/4, 8마디. 시계 같은 나무 박과 먼 종",
+   "hz": 24000
+  },
+  "m_open_c": {
+   "file": "m_open_c.mp3",
+   "kind": "music",
+   "sec": 22.1,
+   "gain": 0.9,
+   "loop": {
+    "start": 1.05,
+    "end": 21.05,
+    "xfade": 1.0
+   },
+   "note": "오프닝 3 일지가 사라짐. 72BPM 3/4, 8마디. 모티프의 마지막 음이 비어 있다",
+   "hz": 24000
+  },
+  "m_open_end": {
+   "file": "m_open_end.mp3",
+   "kind": "one",
+   "sec": 10.5,
+   "gain": 0.9,
+   "note": "오프닝 맺음(제목). 72BPM. 마디 머리에서 바로 시작. 파랑과 하양이 처음 겹친다",
+   "hz": 24000
+  },
+  "m_play": {
+   "file": "m_play.mp3",
+   "kind": "music",
+   "sec": 62.1,
+   "gain": 0.4,
+   "loop": {
+    "start": 1.05,
+    "end": 61.05,
+    "xfade": 1.0
+   },
+   "note": "수사 중. 72BPM 3/4, 24마디 60초. 아주 성김",
+   "hz": 24000
+  },
+  "m_final": {
+   "file": "m_final.mp3",
+   "kind": "music",
+   "sec": 32.1,
+   "gain": 0.65,
+   "loop": {
+    "start": 1.05,
+    "end": 31.05,
+    "xfade": 1.0
+   },
+   "note": "지목 직전. 72BPM 3/4, 12마디 30초. 낮은 맥과 한 걸음씩 오르는 줄",
+   "hz": 24000
+  },
+  "m_win": {
+   "file": "m_win.mp3",
+   "kind": "one",
+   "sec": 11.5,
+   "gain": 0.8,
+   "note": "맞힘. 파랑과 하양의 모티프가 함께 울리고 장조로 풀린다",
+   "hz": 44100
+  },
+  "m_lose": {
+   "file": "m_lose.mp3",
+   "kind": "one",
+   "sec": 10.5,
+   "gain": 0.8,
+   "note": "빗나감. 두 목소리가 따로 내려가다 풀리지 않은 채 멎는다",
+   "hz": 24000
+  },
+  "ui_tap": {
+   "file": "ui_tap.mp3",
+   "kind": "one",
+   "sec": 0.16,
+   "gain": 0.8,
+   "note": "누름. 나무 단추를 천 위에 놓는 정도",
+   "hz": 24000
+  },
+  "ui_back": {
+   "file": "ui_back.mp3",
+   "kind": "one",
+   "sec": 0.24,
+   "gain": 0.7,
+   "note": "뒤로. 더 낮은 두 번",
+   "hz": 24000
+  },
+  "card_open": {
+   "file": "card_open.mp3",
+   "kind": "one",
+   "sec": 0.5,
+   "gain": 0.5,
+   "note": "카드 펼침. 두꺼운 종이가 미끄러져 놓임",
+   "hz": 44100
+  },
+  "card_close": {
+   "file": "card_close.mp3",
+   "kind": "one",
+   "sec": 0.4,
+   "gain": 0.45,
+   "note": "카드 덮음",
+   "hz": 44100
+  },
+  "page": {
+   "file": "page.mp3",
+   "kind": "one",
+   "sec": 0.75,
+   "gain": 0.55,
+   "note": "수첩 넘김",
+   "hz": 44100
+  },
+  "mark_x": {
+   "file": "mark_x.mp3",
+   "kind": "one",
+   "sec": 0.42,
+   "gain": 0.45,
+   "note": "추리표 ×. 분필 두 획",
+   "hz": 44100
+  },
+  "mark_o": {
+   "file": "mark_o.mp3",
+   "kind": "one",
+   "sec": 0.5,
+   "gain": 0.45,
+   "note": "추리표 ○. 분필로 한 바퀴",
+   "hz": 44100
+  },
+  "clue": {
+   "file": "clue.mp3",
+   "kind": "one",
+   "sec": 2.4,
+   "gain": 0.7,
+   "note": "단서를 얻음. 교대 모티프의 파랑 세 음",
+   "hz": 44100
+  },
+  "clue_item": {
+   "file": "clue_item.mp3",
+   "kind": "one",
+   "sec": 2.1,
+   "gain": 0.7,
+   "note": "물건을 받음. 손에 쥐이는 무게와 두 음",
+   "hz": 44100
+  },
+  "walk": {
+   "file": "walk.mp3",
+   "kind": "one",
+   "sec": 2.3,
+   "gain": 0.7,
+   "note": "구역 이동. 돌길 발소리 다섯 걸음",
+   "hz": 44100
+  },
+  "look": {
+   "file": "look.mp3",
+   "kind": "one",
+   "sec": 0.9,
+   "gain": 0.45,
+   "note": "살피기. 옷자락이 스치고 돋보기 테가 가볍게 닿음",
+   "hz": 44100
+  },
+  "talk": {
+   "file": "talk.mp3",
+   "kind": "one",
+   "sec": 0.7,
+   "gain": 0.35,
+   "note": "말 걸기. 짧은 숨과 옷자락",
+   "hz": 44100
+  },
+  "bell": {
+   "file": "bell.mp3",
+   "kind": "one",
+   "sec": 2.5,
+   "gain": 1.0,
+   "note": "교대 종",
+   "hz": 24000
+  },
+  "stone": {
+   "file": "stone.mp3",
+   "kind": "one",
+   "sec": 2.2,
+   "gain": 0.9,
+   "note": "사람이 돌이 됨. 발끝부터 굳어 올라오다 무겁게 멎는다",
+   "hz": 44100
+  },
+  "wake": {
+   "file": "wake.mp3",
+   "kind": "one",
+   "sec": 2.4,
+   "gain": 1.0,
+   "note": "돌에서 깨어남. 금이 가고 부스러기가 떨어진 뒤 들이쉬는 숨",
+   "hz": 44100
+  },
+  "shift": {
+   "file": "shift.mp3",
+   "kind": "one",
+   "sec": 3.0,
+   "gain": 0.8,
+   "note": "교대 넘김. 종 한 번, 공기가 한쪽에서 다른 쪽으로 쓸려 가고 돌이 굳는다",
+   "hz": 44100
+  },
+  "accuse": {
+   "file": "accuse.mp3",
+   "kind": "one",
+   "sec": 2.2,
+   "gain": 1.0,
+   "note": "지목 확정. 받침대를 짚는 무거운 한 번과 낮은 현",
+   "hz": 24000
+  },
+  "deny": {
+   "file": "deny.mp3",
+   "kind": "one",
+   "sec": 0.45,
+   "gain": 0.75,
+   "note": "할 수 없음. 잠긴 나무 뚜껑을 두 번 건드린 정도",
+   "hz": 24000
+  },
+  "time": {
+   "file": "time.mp3",
+   "kind": "one",
+   "sec": 1.1,
+   "gain": 1.0,
+   "note": "시간이 줄어듦. 태엽 톱니 세 번과 작은 쇠 울림",
+   "hz": 44100
+  }
+ },
+ "hzRule": "폰에서 풀 때 써도 되는 가장 낮은 표본율. 44100은 원래대로(줄이지 않음). add_hz.py가 잰다",
+ "gainNote": "오프닝 토막의 gain 0.9는 사용자가 미리 듣기에서 들은 크기다(add_hz.py가 적는다)"
+}
