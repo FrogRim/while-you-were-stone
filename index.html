@@ -24,7 +24,7 @@
    10초 넘게 논 뒤(ok)에 표시 없이 끝난 것은 세지 않는다. 앱이 창을 그냥 닫은 것과 가릴 수 없어서다.
    lv는 잘 돌아도 그대로 둔다. 지우면 다음번에 원래대로 열려서 또 꺼진다. 새 판이 나오거나 ‘원래대로 다시 열기’를 누르면 지운다 */
 (() => {
-  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = 'a1b5d5b', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
+  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = '145019f', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
   const write = () => { if (can && !gone) try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { can = false; } };
   try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) { try { localStorage.getItem(KEY); } catch (x) { can = false; } }
   const obj = x => (x && typeof x === 'object' ? x : null), old = obj(r) || {}, cutOff = !!old.st && old.st !== 'wait' && !!(old.bad || !old.clean && !old.hid); r = old.b === BUILD ? old : { st:'ok', clean:1, lv:0 };
@@ -2831,6 +2831,8 @@ void main(){ { vec2 q=clamp((v-.5)*uOv+.5,0.,1.)-.5; float r2=dot(q*vec2(1.,.82)
   const nap = () => SLOW ? new Promise(r => setTimeout(r, SLOW)) : undefined, one1 = R => { const j = R.job || (R.job = want()); if (!j) return; at_(j); if (!ready(j)){ uCr.value.set(1, 0); jobDone(j); return; } if (!j.est) jw(j); const u = j.units[j.at], e = u.e*ratio[u.k]; R.workMs += e; j.work += e; if (runJob(j, 1)) jobDone(j); };
   // 영화에서 처음 쓰는 것들: 인물 갈래 셋과 글씨 줄, 발밑 그늘, 마지막 장면의 하늘, 착지 때의 마지막 그림(R2.end)에 그리는 것들
   function* firsts(){ let q = performance.now(); const rest = () => { fin1(); return SLOW || performance.now() - q > 20; }, end = () => WARM.tiny('end', R2.end), sk = SK.find(m => !m.userData.line), ln = SK.find(m => m.userData.line), P = run.seg.plates[0], skins = sk ? sk.userData.l.userData.m : [];
+    if (!PH) for (const p of [0, 1]) if (!lampP[p]){ lampOf(p); if (rest()){ yield nap(); q = performance.now(); } }   /* 등불 그림자 두 장도 버퍼와 함께 버려진다. 영화 도중 한꺼번에 다시 그리지 않게 */
+    if (sk && R2.c){ WARM.one(sk, WARM.tiny('act', R2.c)); if (rest()){ yield nap(); q = performance.now(); } }   /* 인물을 비추는 재질(actMat)도 버퍼를 다시 잡을 때마다 새것이다. 다시 보기는 다음 장면의 판을 미리 모으지 않으므로 여기서 만든다 */
     for (const to of [null, end]){ for (const m of skins){ WARM.one(sk.userData.l, to && to(), m); if (rest()){ yield nap(); q = performance.now(); } } if (ln){ WARM.one(ln.userData.l, to && to()); if (rest()){ yield nap(); q = performance.now(); } } if (blobs[0]){ WARM.one(blobs[0], to && to()); if (rest()){ yield nap(); q = performance.now(); } } }
     if (P) for (const m of WM){ const g = P.mesh, d = g.drawRange, a = d.start, n = d.count; g.setDrawRange(0, 3); WARM.dot(end(), t => drawLive(m, g, t)); g.setDrawRange(a, n); if (rest()){ yield nap(); q = performance.now(); } }
     for (const m of [bgCine, bgSoft]){ WARM.dot(WARM.tiny('cs', CS.s), t => { fsMesh.material = m; renderer.render(fsScene, fsCam); }); if (rest()){ yield nap(); q = performance.now(); } } while (WARM.step()) if (rest()){ yield nap(); q = performance.now(); } WARM.end(); }
