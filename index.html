@@ -24,7 +24,7 @@
    10초 넘게 논 뒤(ok)에 표시 없이 끝난 것은 세지 않는다. 앱이 창을 그냥 닫은 것과 가릴 수 없어서다.
    lv는 잘 돌아도 그대로 둔다. 지우면 다음번에 원래대로 열려서 또 꺼진다. 새 판이 나오거나 ‘원래대로 다시 열기’를 누르면 지운다 */
 (() => {
-  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = '145019f', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
+  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = 'a01af62', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
   const write = () => { if (can && !gone) try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { can = false; } };
   try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) { try { localStorage.getItem(KEY); } catch (x) { can = false; } }
   const obj = x => (x && typeof x === 'object' ? x : null), old = obj(r) || {}, cutOff = !!old.st && old.st !== 'wait' && !!(old.bad || !old.clean && !old.hid); r = old.b === BUILD ? old : { st:'ok', clean:1, lv:0 };
@@ -317,6 +317,7 @@ button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-rad
 #cap{position:absolute;left:0;right:0;bottom:0;height:var(--low)}
 #cap p{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;width:min(1040px,calc(100vw - 48px));margin:0 auto;text-align:center;text-wrap:balance;font:400 26px/1.5 var(--display);opacity:0;transition:opacity .5s ease-in-out}
 #cap p.on{opacity:1;transition:opacity .55s ease-in-out .3s}
+#cap.q p{transition:opacity .12s linear}#cap.q p.on{transition:opacity .2s ease-out .1s}   /* 문장만 바뀔 때는 빠르게 */
 @media (max-height:500px){#cap p{font-size:19px}}
 #cap .chalk{font:400 52px/1.2 var(--hand);color:#fbfaf4}
 #ctitle{position:absolute;inset:var(--top) 0 var(--low);display:grid;place-content:center;gap:12px;text-align:center;opacity:0;transition:opacity .9s ease-in-out;background:radial-gradient(closest-side,rgba(4,5,8,.72),rgba(4,5,8,.45) 60%,transparent);pointer-events:none}
@@ -3136,6 +3137,20 @@ const SND = (() => {
   return window.__SND = { get primed(){ return dead || !set.on || live() && have.has('m_open_a'); }, log, stat, info, one, scene, reel, box, want, power, unlock, get calls(){ return calls; }, get set(){ return { ...set }; }, get state(){ return dead ? 'none' : ctx ? ctx.state : 'locked'; }, get now(){ return Object.fromEntries(Object.entries(layer).map(([k, l]) => [k, [l.id || null, l.playing || null]])); }, held:() => ({ mb:+(total()/1048576).toFixed(2), peakMB:+(stat.peak/1048576).toFixed(2), ids:[...have.keys()], hz:Object.fromEntries([...have].map(([k, b]) => [k, b.sampleRate])), rate:ctx?.sampleRate, over:[...stat.over], bad:[...stat.bad], loaded:stat.loaded }) };
 })();
 
+/* 글을 한 문장씩 보이기. 글은 그대로 두고 보이는 단위로만 나눈다 */
+const LINES = (() => {
+  const PILE = false;   // true면 지나간 문장이 남아 쌓인다
+  const CHALK = /<span class="chalk">[^]*?<\/span>/;
+  /* 문단(HTML) → 문장들. 분필 글씨는 안에 문장이 둘이어도 통째로 하나다. 꼬리표 안에서는 끊지 않는다 */
+  function split(html){ const out = [], T = html.match(new RegExp(CHALK.source + '|<[^>]*>|[^<]', 'g')) || []; let s = '', deep = 0; const flush = () => { if (s.trim()) out.push(s.trim()); s = ''; };
+    T.forEach((x, i) => { if (CHALK.test(x)){ flush(); out.push(x); return; } s += x; if (x[0] === '<' && x.length > 1) deep += x[1] === '/' ? -1 : /^<br|\/>$/.test(x) ? 0 : 1; const n = T[i+1]; if (!deep && (n === undefined || /^\s/.test(n) || CHALK.test(n)) && /[.?!…]["'”’)\]]*$/.test(s.replace(/<[^>]*>/g, ''))) flush(); }); flush(); return out; }
+  /* 문장마다 문단이 뜬 뒤 몇 초에 나오는지. 길이에 비례해 나누고, 짧은 문장도 least초는 준다 */
+  function plan(units, span, least = 2.1){ const L = units.map(u => u.replace(/<[^>]*>|\s/g, '').length), low = Math.min(least, span/units.length), fix = new Set(); let D = [];
+    for (;;){ const room = span - low*fix.size, sum = L.reduce((a, l, i) => a + (fix.has(i) ? 0 : l), 0); D = L.map((l, i) => fix.has(i) ? low : room*l/sum); const i = D.findIndex((d, i) => d < low - 1e-9 && !fix.has(i)); if (i < 0) break; fix.add(i); }
+    let t = 0; return D.map(d => { const a = t; t += d; return +a.toFixed(2); }); }
+  return { split, plan, upto:(units, j) => PILE ? units.slice(0, j + 1).join(' ') : units[j] };
+})();
+
 /* ───────── 8-2. 게임 흐름과 화면 글자 ─────────
    규칙은 CORE.run, 안내는 GUIDE.guide, 장면은 LINK로만 만진다. state는 저장하는 값, shown은 지금 화면에 그리는 값(교대 직전 자막 동안 다르다) */
 const GAME = (() => {
@@ -3178,11 +3193,15 @@ const GAME = (() => {
     if (queue.length){
       const q = queue.shift(); page = typeof q === 'string' ? { html:q } : q; const end = story && !queue.length, n = $('#sub-next'), k = $('#sub-skip');   // page.cls가 있으면 자막 자리에 띄우는 카드다
       if (page.cls === 'how') BOOT.mark('가이드 카드');
-      put($('#subt'), page.html); talking = true; s.className = 'hud on' + (page.cls ? ' page ' + page.cls : ''); $('#subt').scrollTop = 0; k.hidden = !(story && !end || page.alt); k.textContent = page.alt || '건너뛰기';
+      put($('#subt'), page.html); talking = true; s.className = 'hud on' + (page.cls ? ' page ' + page.cls : ''); level(); $('#subt').scrollTop = 0; k.hidden = !(story && !end || page.alt); k.textContent = page.alt || '건너뛰기';
       n.textContent = page.go || '글을 눌러 넘긴다.'; n.className = page.go ? 'go' : ''; if (end) n.dataset.t = 'b_start'; else delete n.dataset.t; if (byKey) n.focus(); draw(); return; }
     if (story){ story = false; hush(); act({ type:'start' }); return; }
     hush(); const f = after; after = null; f && f(); draw();
   }
+  /* 글 이야기는 한 문장씩 나온다. 한 줄짜리와 두 줄짜리가 섞여도 상자가 들썩이지 않게 가장 긴 문장만큼 자리를 잡아 둔다 */
+  const tale = pages => { const all = pages.flatMap(p => { const u = LINES.split(p); return u.map((x, j) => LINES.upto(u, j)); }); return all.map(html => ({ html, tale:all })); };
+  function level(){ const e = $('#subt'); if (!page.tale){ e.style.minHeight = ''; return; } const g = document.createElement('div'); g.style.cssText = 'visibility:hidden;display:flow-root'; g.setAttribute('aria-hidden', 'true'); e.after(g); let h = 0; for (const x of page.tale){ g.innerHTML = x; h = Math.max(h, g.getBoundingClientRect().height); } g.remove(); e.style.minHeight = Math.ceil(h) + 'px'; }
+  addEventListener('resize', level);
   function hush(){ talking = false; page = {}; $('#sub').classList.remove('on'); }
   /* 자막이 떠 있어도 다른 단추를 바로 누를 수 있다. 남은 자막을 마무리하고, 그 사이 교대나 물음이 생겼으면 거기서 멈춘다 */
   function through(f){ if (cut || !ready || busy || menu?.lock || story) return; if (talking){ queue = []; next(); if (talking || menu || busy) return; } f(); }
@@ -3364,25 +3383,30 @@ const GAME = (() => {
 
   /* 오프닝. 장면과 시간은 CINE이 쥐고, 여기서는 띠와 자막과 누르기만 맡는다. CINE이 없는 장면이면 글로 된 이야기를 쓴다 */
   const NOCINE = Q.has('nocine') && { async intro(){ if (Q.get('nocine') === 'throw') throw new Error('시험용'); return 'unsupported'; } };   // 시험용 주소 값: 오프닝을 돌릴 수 없는 기기 흉내
-  const BOOT = window.__BOOT, theCine = () => BOOT.story || caseId !== 1 ? null : NOCINE || (typeof CINE !== 'undefined' && CINE && CINE.intro ? CINE : null), stage = $('#cine'), caps = [...document.querySelectorAll('#cap p')]; let cut = null, cineAt = 0, capNo = 0, outT = 0; const said = [];
+  const BOOT = window.__BOOT, theCine = () => BOOT.story || caseId !== 1 ? null : NOCINE || (typeof CINE !== 'undefined' && CINE && CINE.intro ? CINE : null), stage = $('#cine'), caps = [...document.querySelectorAll('#cap p')]; let cut = null, cineAt = 0, capNo = 0, outT = 0; const said = [], capBox = $('#cap');
   /* 띠 높이. 넓은 화면은 2.39:1에 가깝게, 세로와 낮은 화면은 자막 둘 자리만큼만. 장면에는 가리는 비율을 알려 준다 */
   function bars(){ const w = innerWidth, h = innerHeight, tall = w/h < .8, all = Math.max(0, h - w/2.39), low = tall ? Math.max(206, h*.22) : Math.max(h < 500 ? 92 : 128, all*.66), top = tall ? 68 : Math.max(52, all*.34); stage.style.setProperty('--top', top.toFixed(0) + 'px'); stage.style.setProperty('--low', low.toFixed(0) + 'px'); return { top:Math.round(top)/h, low:Math.round(low)/h }; }
   addEventListener('resize', () => { if (cut || root.classList.contains('cine')){ const s = bars(); theCine()?.safe?.(s.top, s.low); } });   // 오프닝을 준비하는 동안에도 띠 자리를 새 창 크기로 알린다
+  /* 자막은 한 문장씩. 장면은 문단 번호만 부르고, 문단 안의 문장은 여기서 영화 시계에 맞춰 잇는다. SPAN은 문단마다 뜬 때부터 사라지는 때까지(영화 초): 장면의 TAKES[].say와 같아야 하고 lines.test가 견준다 */
+  const SPAN = [10.2, 14, 4.1, 5.2, 10.4], film = () => theCine()?.state?.().total ?? 0, shownAt = []; let para = null, lineT = 0, tapping = false;
+  function cap(html, quick){ capBox.classList.toggle('q', quick); for (const c of caps) c.classList.remove('on'); if (html){ const c = caps[capNo ^= 1]; c.innerHTML = `<span>${html}</span>`; c.classList.add('on'); } }
   function caption(i){
-    if (!cut || cut.signal.aborted && i !== -1) return; said.push(i); SND.reel(i); const line = STORY.intro[i]; $('#ctitle').classList.toggle('on', i === 'title');
-    for (const c of caps) c.classList.remove('on'); if (line){ const c = caps[capNo ^= 1]; c.innerHTML = `<span>${line}</span>`; c.classList.add('on'); }
-  }
+    if (!cut || cut.signal.aborted && i !== -1) return; said.push(i); SND.reel(i); const text = STORY.intro[i]; $('#ctitle').classList.toggle('on', i === 'title'); clearTimeout(lineT); para = null; if (!text){ cap('', false); return; }
+    const u = LINES.split(text), t = film(); para = { i, u, j:-1, due:LINES.plan(u, SPAN[i] || u.length*3).map(x => t + x) }; line('cine', t); }
+  function line(how, t = film()){ const p = para, j = ++p.j; shownAt.push([p.i, j, t, how]); cap(LINES.upto(p.u, j), how !== 'cine' || tapping); const rest = how === 'tap' || tapping ? 500 : how === 'cine' ? 1300 : 800; cineAt = Math.max(cineAt, performance.now() - 2000 + rest); /* 또렷해진 뒤 0.5초쯤까지는 누르기를 받지 않는다. 문단 첫 문장은 느리게 번진다 */ arm(t); }
+  /* 남은 문장이 있을 때만, 예정 시각쯤에 시계를 본다. 영화가 느려졌으면 0.1초마다 다시 본다 */
+  function arm(t){ clearTimeout(lineT); const p = para, d = p.due[p.j+1]; if (d === undefined) return; lineT = setTimeout(() => { if (!cut || cut.signal.aborted || para !== p) return; const t = film(); if (t >= d - .02) line('auto', t); else arm(t); }, Math.max(100, (d - t)*1000)); }
   /* then(ok): 장면이 오프닝을 돌릴 수 없다고 하거나('unsupported') 예외를 던지면 ok가 false다. 그때는 글 이야기로 간다. 사람이 끊은 것은 true */
   /* 오프닝을 준비하는 동안의 한 줄. 금방 끝나는 기기에서는 깜빡이지 않게 0.4초 뒤부터 보인다 */
   function preparing(me){ const el = $('#cprep'), t0 = performance.now(); el.hidden = true; const id = setInterval(() => { const p = cut === me ? theCine()?.state?.().prep : null; if (cut !== me || me.signal.aborted){ clearInterval(id); el.hidden = true; return; } if (typeof p !== 'number'){ if (!el.hidden || said.length){ clearInterval(id); el.hidden = true; } return; } if (performance.now() - t0 < 400) return; el.textContent = `이야기를 펼치는 중 ${Math.round(clamp(p)*100)}%`; el.hidden = false; }, 100); }
   /* 음악의 첫 음은 첫 자막이 아니라 영상이 돌기 시작하는 때에 맞춘다 */
   function rolling(me){ const id = setInterval(() => { if (cut !== me || me.signal.aborted){ clearInterval(id); return; } if (theCine()?.state?.()?.shot){ clearInterval(id); SND.reel('roll'); } }, 30); }
   async function opening(then){ let ok = true; LINK.waiting?.();
-    const me = cut = new AbortController(); said.length = 0; cineAt = performance.now(); clearTimeout(outT); const safe = bars(); stage.hidden = false; stage.className = ''; for (const c of caps){ c.className = ''; c.innerHTML = ''; } root.classList.add('cine'); draw(); SND.reel('start'); BOOT.stage('cine'); BOOT.mark('오프닝 부름'); preparing(me); rolling(me);
+    const me = cut = new AbortController(); said.length = shownAt.length = 0; para = null; capBox.className = ''; cineAt = performance.now(); clearTimeout(outT); const safe = bars(); stage.hidden = false; stage.className = ''; for (const c of caps){ c.className = ''; c.innerHTML = ''; } root.classList.add('cine'); draw(); SND.reel('start'); BOOT.stage('cine'); BOOT.mark('오프닝 부름'); preparing(me); rolling(me);
     let out; try { out = await theCine().intro({ say:caption, signal:me.signal, safe }); ok = out !== 'unsupported'; } catch (e){ console.error(e); ok = false; out = '예외 ' + (e && e.message || e); } ok ||= me.signal.aborted; BOOT.mark(`오프닝 결과 ${out}${me.signal.aborted ? ' (건너뜀)' : ''}`);
     caption(-1); cut = null; SND.reel(me.signal.aborted || !ok ? 'stop' : 'end'); stage.classList.add('out'); root.classList.remove('cine'); root.classList.add('entering'); outT = setTimeout(() => { stage.hidden = true; root.classList.remove('entering'); }, reduce ? 0 : 950); if (!ok) LINK.unhold(); LINK.reset(); then(ok); draw(); BOOT.stage('game');   // 띠가 열리는 동안 게임 글자가 들어온다
   }
-  function cineNext(){ const t = performance.now(); if (!cut || t - cineAt < 2000) return; cineAt = t - 1500; /* 연달아 눌러 두 장면을 넘기지 않게 0.5초 쉰다 */ theCine().next?.(); }
+  function cineNext(){ const t = performance.now(); if (!cut || t - cineAt < 2000) return; cineAt = t - 1500; /* 연달아 눌러 두 장면을 넘기지 않게 0.5초 쉰다 */ if (para && para.j + 1 < para.u.length && !cut.signal.aborted){ line('tap'); return; } tapping = true; try { theCine().next?.(); } finally { tapping = false; } }
   const cineStop = () => cut?.abort();
   stage.onclick = cineNext; $('#cine-skip').onclick = e => { e.stopPropagation(); byKey = e.detail === 0; cineStop(); };
   /* 시작 화면. 브라우저는 사람이 누르기 전에 소리를 못 내게 하므로, 처음 온 사람의 오프닝은 여기서 한 번 눌러야 시작한다.
@@ -3399,7 +3423,7 @@ const GAME = (() => {
   }
   /* fresh면 처음 온 사람이다. 다시 시작한 사람은 이야기를 이미 봤으니 가이드부터 */
   /* text면 오프닝이 있어도 글로 연다. 다른 사건을 하다 사건 1로 넘어올 때다. 놀던 도중에 오프닝까지 돌리면 폰의 메모리가 걱정이라 하지 않는다 */
-  function begin(fresh = false, text = false){ const more = text && theCine() ? '<p class="film">사건 1의 오프닝 영상은 <b>가이드</b>의 <b>이야기 다시 보기</b>에서 볼 수 있다.</p>' : '', tell = () => { BOOT.mark('글 이야기 시작'); const h = HOW(); say([...CORE.introPages(caseId), { ...h, html:h.html + more }]); }, film = !text && theCine(); if (film){
+  function begin(fresh = false, text = false){ const more = text && theCine() ? '<p class="film">사건 1의 오프닝 영상은 <b>가이드</b>의 <b>이야기 다시 보기</b>에서 볼 수 있다.</p>' : '', tell = () => { BOOT.mark('글 이야기 시작'); const h = HOW(); say([...tale(CORE.introPages(caseId)), { ...h, html:h.html + more }]); }, film = !text && theCine(); if (film){
       pickNow = null; story = true; LINK.setHour(state.hour); LINK.setShift('blue', !fresh); const guideCard = () => { LINK.setShift('blue', false); toZone('plaza'); say([HOW()]); };
       if (!fresh){ guideCard(); return; } root.classList.add('cine', 'gate'); bars(); stage.hidden = false; const wait = () => (window.__look ? gate(() => opening(ok => { if (ok) guideCard(); else { LINK.setShift('blue', false); toZone('plaza'); tell(); } })) : setTimeout(wait, 16)); wait(); return; }
     pickNow = null; story = true; LINK.setHour(state.hour); LINK.setShift('blue'); if (LINK.view !== 'zone' || LINK.zone !== 'plaza') toZone('plaza'); tell(); }
@@ -3450,7 +3474,7 @@ const GAME = (() => {
     if (!kept && theCine()) BOOT.stage('cine'); else { const up = () => (window.__look ? (BOOT.stage('game'), clock.go()) : setTimeout(up, 50)); up(); }
     draw(); rouse(); return !kept && theCine()?.prewarm ? first.then(() => theCine().prewarm()).catch(e => console.error(e)) : first;
   }
-  window.__game = { time:clock.time, get gate(){ return gated; }, get state(){ return state; }, get shown(){ return shown; }, get view(){ return zv; }, get busy(){ return busy; }, get talking(){ return talking; }, get cine(){ return cut ? { said:[...said] } : null; }, get said(){ return [...said]; }, guide:() => guide(shown, { view:zv === 'planet' ? 'planet' : 'zone' }), act };   // 시험용 고리
+  window.__game = { time:clock.time, get gate(){ return gated; }, get state(){ return state; }, get shown(){ return shown; }, get view(){ return zv; }, get busy(){ return busy; }, get talking(){ return talking; }, get cine(){ return cut ? { said:[...said] } : null; }, get said(){ return [...said]; }, get lines(){ return shownAt.map(x => [...x]); }, guide:() => guide(shown, { view:zv === 'planet' ? 'planet' : 'zone' }), act };   // 시험용 고리
   return { start, get state(){ return state; } };
 })();
 const press = id => pickFn(id, false), act = a => window.__game.act(a);
