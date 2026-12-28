@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>당신이 돌이 된 사이에</title>
-<meta name="claude:search" content="하루가 48시간인 행성의 추리게임. 서로 만난 적 없는 두 탐정이 번갈아 깨어나 한 사건을 푼다. 깨어 있는 쪽에게 묻고 돌이 된 쪽의 석상을 살펴, 네 번의 교대 안에 누가, 언제, 어디에 숨겼는지 지목한다. 사건 3개, 설치 없이 브라우저에서.">
-<meta name="description" content="하루가 48시간인 행성의 추리게임. 서로 만난 적 없는 두 탐정이 번갈아 깨어나 한 사건을 푼다. 깨어 있는 쪽에게 묻고 돌이 된 쪽의 석상을 살펴, 네 번의 교대 안에 누가, 언제, 어디에 숨겼는지 지목한다. 사건 3개, 설치 없이 브라우저에서.">
+<meta name="claude:search" content="하루가 48시간인 행성의 추리게임. 서로 만난 적 없는 두 탐정이 번갈아 깨어나 한 사건을 푼다. 깨어 있는 쪽에게 묻고 돌이 된 쪽의 석상을 살펴, 네 번의 교대 동안이나 그 뒤에 누가, 언제, 어디에 숨겼는지 지목한다. 사건 3개, 설치 없이 브라우저에서.">
+<meta name="description" content="하루가 48시간인 행성의 추리게임. 서로 만난 적 없는 두 탐정이 번갈아 깨어나 한 사건을 푼다. 깨어 있는 쪽에게 묻고 돌이 된 쪽의 석상을 살펴, 네 번의 교대 동안이나 그 뒤에 누가, 언제, 어디에 숨겼는지 지목한다. 사건 3개, 설치 없이 브라우저에서.">
 <meta name="author" content="Frogrim">
 <meta property="og:type" content="website">
 <meta property="og:title" content="당신이 돌이 된 사이에">
@@ -14,6 +14,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080b'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%232e5c94'/%3E%3Cpath fill='%23e8e2d2' d='M16 5a11 11 0 0 1 0 22z'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f0b765' stroke-width='1.2'/%3E%3Ccircle cx='12.2' cy='12.4' r='1.6' fill='%239ec0ea' opacity='.7'/%3E%3C/svg%3E" type="image/svg+xml">
 <script>
 /* 장면보다 먼저 도는 작은 기록장. 지난번에 어디서 꺼졌는지 보고 얼마나 가볍게 열지 정한다.
    기록 { b 판, st 단계(load, cine, wait 시작 화면, game, ok), clean 제대로 닫힘, hid 뒤에 가 있었음, bad 스스로 적은 실패, lv 단계 }
@@ -24,7 +26,7 @@
    10초 넘게 논 뒤(ok)에 표시 없이 끝난 것은 세지 않는다. 앱이 창을 그냥 닫은 것과 가릴 수 없어서다.
    lv는 잘 돌아도 그대로 둔다. 지우면 다음번에 원래대로 열려서 또 꺼진다. 새 판이 나오거나 ‘원래대로 다시 열기’를 누르면 지운다 */
 (() => {
-  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = 'a01af62', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
+  const KEY = 'pahayang-boot-v1', MARKS = 'pahayang-marks-v1', KEEP = 30, BUILD = 'e078535', $ = q => document.querySelector(q); let r = null, can = true, gone = false, timer = 0, lost = false, ready = false, off = 0;
   const write = () => { if (can && !gone) try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { can = false; } };
   try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) { try { localStorage.getItem(KEY); } catch (x) { can = false; } }
   const obj = x => (x && typeof x === 'object' ? x : null), old = obj(r) || {}, cutOff = !!old.st && old.st !== 'wait' && !!(old.bad || !old.clean && !old.hid); r = old.b === BUILD ? old : { st:'ok', clean:1, lv:0 };
@@ -510,7 +512,7 @@ const STORY1 = {
     '깨어 있는 탐정만 움직인다. 탐정은 같이 깨어 있는 자기 쪽 사람에게 묻고, 돌이 된 상대 쪽 석상을 살핀다.',
     '단서는 두 탐정이 같이 쓰는 수첩에 쌓인다. 증거물은 손에 든 채 굳으면 다음 탐정이 꺼낼 수 없다. 넘기려면 구역에 내려놓는다.',
     '증언은 모두 사실이다. 범인도 거짓말은 하지 않고 말을 아낀다.',
-    '네 번의 교대가 끝나기 전에 누가, 언제, 어디에 숨겼는지 지목한다. 지목은 한 번뿐이다.',
+    '네 번의 교대 동안, 또는 네 번째 교대가 끝난 뒤에 누가, 언제, 어디에 숨겼는지 지목한다. 네 번째 교대가 끝나면 더는 조사할 수 없고 지목만 남는다. 지목은 한 번뿐이다.',
   ],
   win: [
     '일지는 과수원의 늙은 나무 옹이구멍에서 나왔다. 여백마다 파랑 글씨와 하양 글씨가 번갈아 적혀 있었다. 등대지기와 과수원지기가 오래 주고받은 글이었다.',
@@ -520,12 +522,15 @@ const STORY1 = {
   lose: [
     '낭독일 아침에도 받침대는 비어 있었다. 지목당한 이는 결백했고, 두 사람들은 서로를 전보다 덜 믿게 되었다.',
   ],
+  loseWho: [
+    '낭독일 아침에도 받침대는 비어 있었다. 숨긴 사람은 맞게 짚었으나 때나 자리가 빗나가, 일지는 나오지 않았다. 두 사람들은 서로를 전보다 덜 믿게 되었다.',
+  ],
   final: '낭독일 아침이다. 광장에 두 사람들이 모였다. 이제 지목해야 한다.',
 };
 
 /* ───────── 사건 2 ───────── */
 const ITEMS2 = {
-  wrapper: { name:'줄 쳐진 종이', got:'줄 쳐진 종이를 받았다. 붉은 줄이 그어져 있고 글씨는 물에 번졌다. 읽을 수 있는 말은 <span class="chalk">하루만</span> 하나다.' },
+  wrapper: { name:'줄 쳐진 종이', got:'줄 쳐진 종이를 받았다. 붉은 줄이 그어져 있고 글씨는 물에 번졌다. 읽을 수 있는 말은 <span class="chalk">하루만</span>뿐이다.' },
 };
 const CLUES2 = {
   stand:          { zone:'plaza',   kind:'spot',   title:'일지 받침대', label:'받침대 살피기',
@@ -573,7 +578,7 @@ const CLUES2 = {
   growerBack:     { zone:'orchard', kind:'talk',   who:'grower', q:'그 뒤에는 어디에 갔어?',
                     text:'물이 쏟아질까 봐 곧장 걸었어. 41시에 과수원에 닿았고, 그 뒤로는 나무 밑을 떠나지 않았어.' },
   growerPaper:    { zone:'orchard', kind:'talk',   who:'grower', q:'이 종이 알아보겠어?', needs:'wrapper',
-                    text:'붉은 줄이면 상인 장부네. 44시에 여기 왔어. 들어설 때부터 갈 때까지 같이 있었지. 등짐이며 꾸러미를 다 풀어 보여 줬는데 쇠붙이는 하나도 없더라.' },
+                    text:'붉은 줄이면 상인 장부네. 상인이 44시에 여기 왔어. 들어설 때부터 갈 때까지 같이 있었지. 등짐이며 꾸러미를 다 풀어 보여 줬는데 쇠붙이는 하나도 없더라.' },
 };
 const ANSWER2 = { who:'merchant', when:'w3', where:'market' };
 const STORY2 = {
@@ -587,7 +592,7 @@ const STORY2 = {
   rules: [
     ...STORY1.rules.slice(0, 3),
     '증언은 모두 사실이다. 쐐기를 숨긴 사람도 거짓말은 하지 않고 말을 아낀다.',
-    '네 번의 교대가 끝나기 전에 누가, 언제, 어디에 숨겼는지 지목한다. 지목은 한 번뿐이다.',
+    '네 번의 교대 동안, 또는 네 번째 교대가 끝난 뒤에 누가, 언제, 어디에 숨겼는지 지목한다. 네 번째 교대가 끝나면 더는 조사할 수 없고 지목만 남는다. 지목은 한 번뿐이다.',
   ],
   win: [
     '쐐기는 시장의 밀가루 자루 속에서 나왔다. 자루의 끈은 반대로 감겨 있었다.',
@@ -596,6 +601,9 @@ const STORY2 = {
   ],
   lose: [
     '물독이 바닥을 보였다. 지목당한 이는 결백했고, 쐐기는 나오지 않았다. 두 사람들은 저마다 제 물동이를 감추기 시작했다.',
+  ],
+  loseWho: [
+    '물독이 바닥을 보였다. 숨긴 사람은 맞게 짚었으나 때나 자리가 빗나가, 쐐기는 나오지 않았다. 두 사람들은 저마다 제 물동이를 감추기 시작했다.',
   ],
   final: '물독이 비었다. 광장에 두 사람들이 모였다. 이제 지목해야 한다.',
 };
@@ -630,7 +638,7 @@ const CLUES3 = {
   wellyPaper:     { zone:'well',    kind:'talk',   who:'welly', q:'이 종이 알아보겠어?', needs:'wrapper',
                     text:'제빵사가 반죽 부푸는 시간을 적는 종이야. 앞치마에 꽂고 아무한테도 안 줘. 어제 6시에 시장에서 빵 살 때도 거기 꽂혀 있었어.' },
   wellyStatue:    { zone:'well',    kind:'statue', who:'welly',
-                    text:'양손에 물동이를 들었다. 뒤로는 물을 받으러 온 항아리가 줄지어 서 있다. 하나씩 들여다보기에는 너무 많다.' },
+                    text:'양손에 물동이를 들었다. 뒤로는 물을 받으러 온 항아리가 줄지어 서 있다. 줄 끝의 항아리 하나만 입이 돌아가 있고, 테두리에 하얀 가루가 얇게 앉아 있다. 하나씩 들여다보기에는 너무 많다.' },
   keeperMorning:  { zone:'light',   kind:'talk',   who:'keeper', q:'어제 종탑에 갔어?',
                     text:'8시부터 9시까지 종탑 등에 기름을 채웠어. 나올 때 모래시계는 선반에서 잘 흐르고 있었고. 12시에는 등대에 돌아왔어.' },
   keeperBell:     { zone:'light',   kind:'talk',   who:'keeper', q:'파랑 시간에 종소리를 들었어?',
@@ -642,7 +650,7 @@ const CLUES3 = {
   keeperStatue:   { zone:'light',   kind:'statue', who:'keeper',
                     text:'소매에 나무 부스러기가 붙어 있다. 고개는 과수원 쪽인데 한쪽 어깨가 종탑 쪽으로 틀어졌다.' },
   lightDoor:      { zone:'light',   kind:'spot',   title:'등대 문 앞', label:'등대 문 앞 살피기',
-                    text:'섬돌에 며칠 쌓인 먼지가 앉았다. 찍힌 발자국은 두 사람 것뿐이다. 등대지기의 장화, 그리고 물동이 자국과 나란한 우물지기의 발. 과일 바구니에도 먼지가 그대로다.' },
+                    text:'섬돌에 먼지가 며칠째 그대로다. 찍힌 발자국은 두 사람 것뿐이다. 등대지기의 장화, 그리고 물동이 자국과 나란한 우물지기의 발. 과일 바구니에도 먼지가 그대로다.' },
   ringerStatue:   { zone:'tower',   kind:'statue', who:'ringer',
                     text:'두 손으로 종 줄을 잡고 굳었다. 줄은 어깨 높이까지 늘어져 있다. 지나가다 걸리기만 해도 종이 울릴 것 같다.' },
   ringerGlass:    { zone:'tower',   kind:'talk',   who:'ringer', q:'모래시계를 마지막으로 본 게 언제야?',
@@ -664,11 +672,13 @@ const STORY3 = {
     '이상한 일이 하나 더 있다. 어제 파랑 시간에 종이 한 번 울렸다. 종을 치는 하양사람이 모두 돌이 되어 있을 때였다.',
     '모레 0시까지 모래시계를 찾지 못하면 교대 종은 멎는다. 언제 돌이 될지 모르는 채 하루를 살아야 한다.',
     '모래시계를 숨긴 사람은 거짓말을 한다. 나머지는 모두 사실을 말한다. 3시, 파랑 탐정이 수사를 맡았다. 하양 탐정은 24시에 깨어난다.',
+    '들을 수 있는 말을 모두 들을 필요는 없다. 누가, 언제, 어디에 숨겼는지만 가리면 된다.',
   ],
   rules: [
     ...STORY1.rules.slice(0, 3),
     '거짓말하는 사람은 한 명이고, 그 사람이 모래시계를 숨겼다. 나머지 사람의 증언은 모두 사실이다. 석상과 장소를 살펴 얻은 단서도 사실이다.',
-    '네 번의 교대가 끝나기 전에 누가, 언제, 어디에 숨겼는지 지목한다. 지목은 한 번뿐이다.',
+    '단서를 모두 모을 필요는 없다. 누가, 언제, 어디에 숨겼는지만 가리면 된다.',
+    '네 번의 교대 동안, 또는 네 번째 교대가 끝난 뒤에 누가, 언제, 어디에 숨겼는지 지목한다. 네 번째 교대가 끝나면 더는 조사할 수 없고 지목만 남는다. 지목은 한 번뿐이다.',
   ],
   win: [
     '모래시계는 우물가에 줄지어 선 항아리 속에서 나왔다. 유리에 밀가루 손자국이 남아 있었다.',
@@ -677,6 +687,9 @@ const STORY3 = {
   ],
   lose: [
     '교대 종은 울리지 않았다. 지목당한 이는 사실을 말하고 있었다. 모두가 언제 굳을지 몰라 서로의 손을 놓고 멀찍이 떨어져 섰다.',
+  ],
+  loseWho: [
+    '교대 종은 울리지 않았다. 숨긴 사람은 맞게 짚었으나 때나 자리가 빗나가, 모래시계는 나오지 않았다. 모두가 언제 굳을지 몰라 서로의 손을 놓고 멀찍이 떨어져 섰다.',
   ],
   final: '교대 종이 울리지 않는 아침이다. 광장에 두 사람들이 모였다. 이제 지목해야 한다.',
 };
@@ -706,7 +719,7 @@ const { BOOK } = CASEBOOK;
 
 /* ───────── 규칙 숫자 ───────── */
 const MOVE = 3, LOOK = 2, TALK = 2;   // 옆 구역 이동 3시간, 조사·탐문 2시간
-const SHIFT = 24, TURNS = 4;          // 한 교대 24시간, 네 번의 교대 안에 지목
+const SHIFT = 24, TURNS = 4;          // 한 교대 24시간, 네 번의 교대 동안이나 그 뒤에 지목
 const START_HOUR = 3;                 // 수사는 1일째 3시에 시작한다
 
 /* ───────── 사건 ─────────
@@ -920,7 +933,7 @@ function ending(s, reveal = false){
   const say = p => `${PEOPLE[p.who].name} · ${BLOCKS.find(b => b.id === p.when).label} · ${ZONES[p.where].name}`;
   return {
     ok:r.ok, verdict:r.ok ? '맞았다' : '빗나갔다', when:`${clock(r.hour)} · ${['첫', '두', '세', '네'][r.turn]} 번째 교대에 지목`,
-    said:say(r), truth:!r.ok && reveal ? say(ANSWER) : '', story:r.ok || reveal ? STORY.win : STORY.lose, canReveal:!r.ok && !reveal,
+    said:say(r), truth:!r.ok && reveal ? say(ANSWER) : '', story:r.ok || reveal ? STORY.win : (r.who === ANSWER.who && STORY.loseWho ? STORY.loseWho : STORY.lose), canReveal:!r.ok && !reveal,
   };
 }
 
@@ -1021,8 +1034,8 @@ function learned(s, done = []){
   return L;
 }
 
-/* 깨어 있는 탐정에게 아직 남은 일. 멀리 있는 구역은 누구나 아는 것만 센다: 물건을 들어서 열린 질문은 세지 않는다 */
-const fresh = (s, zone) => visibleClues(s, zone).filter(id => !has(s, id) && (zone === me(s).zone || !book(s).CLUES[id].needs));
+/* 깨어 있는 탐정에게 아직 남은 일. 물건을 들고 있으면 그 물건으로 열린 질문도 센다 */
+const fresh = (s, zone) => visibleClues(s, zone).filter(id => !has(s, id));
 const spotOf = (s, id) => book(s).CLUES[id].who || id;
 const labelOf = (s, id) => manifest(s)[book(s).CLUES[id].zone].spots.find(p => p.id === spotOf(s, id))[active(s)].label;
 const uniq = a => [...new Set(a)];
@@ -1134,8 +1147,11 @@ function tell(s, doneBefore){
 
   /* 5. 이 탐정에게 열린 일이 없다 */
   if (pass.length && !last) return drop();
-  const shown = me(s).inv.find(it => !spent(it) && giver(it) === next), folkNear = near.filter(awakeAt);   // 건네받은 물건을 아직 아무에게도 못 보였다
-  if (shown && folkNear.length && L >= MOVE + TALK) return out(`건네받은 ${eul(ITEMS[shown].name)} 깨어 있는 사람에게 보인다. ${folkNear.length > 1 ? '가까운 곳은 ' : ''}${names(folkNear).join(', ')}이다.`.replace(/([^ ])이다\.$/, (m, c) => (jong(c) ? m : c + '다.')), zoneHits(folkNear), last ? note : '');
+  const shown = me(s).inv.find(it => !spent(it) && giver(it) === next);   // 건네받은 물건을 아직 관련 있는 사람에게 못 보였다
+  const asks = shown ? Object.keys(ZONES).filter(z => z !== here && visibleClues(s, z).some(id => !has(s, id) && CLUES[id].needs === shown)) : [];
+  const asksNear = asks.filter(z => near.includes(z));
+  if (shown && asksNear.length && L >= MOVE + TALK) return out(`건네받은 ${eul(ITEMS[shown].name)} 알아볼 사람이 있는 곳으로 간다. ${asksNear.length > 1 ? '가까운 곳은 ' : ''}${names(asksNear).join(', ')}이다.`.replace(/([^ ])이다\.$/, (m, c) => (jong(c) ? m : c + '다.')), zoneHits(asksNear), last ? note : '');
+  if (shown && asks.length && L >= MOVE * 2 + TALK) return out(`${eul(ITEMS[shown].name)} 알아볼 사람은 ${ZONES[asks[0]].name}에 있다. 반대편이라 옆 구역을 거쳐 ${MOVE * 2}시간이 걸린다.`, zoneHits(near), last ? note : '');
   if (!know.shift) return shift(`${NAME[col]} 탐정이 지금 할 수 있는 일은 다 했다.`);
   return out(`${NAME[col]} 탐정에게 지금 열린 조사가 없다. 수첩을 읽고 추리표를 채운다.`, [...hit(a => a.type === 'mark'), ...shiftHits.slice(0, 1), ...hit(a => a.type === 'accuse')],
     [note, last ? '' : '더 알아보려면 교대를 넘긴다.', '정했으면 지목한다. 지목은 한 번뿐이다.'].filter(Boolean).join(' '));
@@ -3278,7 +3294,8 @@ const GAME = (() => {
   }
   function askShift(lock = false){
     const l = CORE.actions(state).filter(a => a.type === 'shift'), z = ZONES[me(state).zone].name, inv = me(state).inv.map(i => ITEMS[i].name).join(', ');
-    card(`${NAME[active(state)]} 탐정이 굳는다`, inv ? `<p>손에 든 증거물: ${inv}. 든 채 굳으면 다음 탐정이 꺼낼 수 없다. ${z}에 내려놓으면 다음 탐정이 여기 와서 주울 수 있다.</p>` : `<p>남은 ${left(state)}시간을 그냥 보내고 ${z}에서 굳는다. 다음에 깨어날 때도 이 자리다.</p>`,
+    const lastShift = state.turn === CORE.TURNS - 1;
+    card(`${NAME[active(state)]} 탐정이 굳는다`, inv ? `<p>손에 든 증거물: ${inv}. ${lastShift ? '이번이 마지막 교대다. 든 채 굳어도 다음에 주울 탐정은 없고, 굳고 나면 지목해야 한다.' : `든 채 굳으면 다음 탐정이 꺼낼 수 없다. ${z}에 내려놓으면 다음 탐정이 여기 와서 주울 수 있다.`}</p>` : `<p>남은 ${left(state)}시간을 그냥 보내고 ${z}에서 굳는다. ${lastShift ? '이번이 마지막 교대다. 굳고 나면 지목해야 한다.' : '다음에 깨어날 때도 이 자리다.'}</p>`,
       l.map(a => { const b = mk(a.label, () => act(a)); b.dataset.a = JSON.stringify(['shift', a.drop]); return b; }), { cls:'mid', lock, foot:lock ? [] : [] });
     if (!lock) $('#menu .x').textContent = '더 수사한다';
   }
@@ -3348,7 +3365,7 @@ const GAME = (() => {
   }
   /* 가이드: 첫 이야기 끝, ‘가이드’ 단추, 이어 하기에서 같은 글을 쓴다. 시간과 횟수는 규칙 숫자에서 읽는다 */
   const how = () => `<p class="aim"><b>${SAY.lost}</b> 누가, 언제, 어디에 숨겼는지 찾아 지목한다.</p>
-    <div class="cols"><ol><li><i class="dot"></i>빛나는 사람과 물건을 누른다. 살피거나 물을 때마다 ${CORE.LOOK}시간이 든다.</li><li><b>행성 보기</b>에서 다른 구역으로 간다. 옆 구역까지 ${CORE.MOVE}시간이 든다.</li><li>${CORE.SHIFT}시간이 지나면 탐정이 바뀐다. 깨어 있는 사람에게는 묻고, 돌이 된 사람은 살핀다.</li><li>단서는 <b>수첩</b>에 쌓인다. <b>추리표</b>에서 아닌 것을 지운다.</li><li>${['', '한', '두', '세', '네'][CORE.TURNS]} 번의 교대가 끝나기 전에 <b>지목</b>한다. 기회는 한 번이다.</li></ol>
+    <div class="cols"><ol><li><i class="dot"></i>빛나는 사람과 물건을 누른다. 살피거나 물을 때마다 ${CORE.LOOK}시간이 든다.</li><li><b>행성 보기</b>에서 다른 구역으로 간다. 옆 구역까지 ${CORE.MOVE}시간이 든다.</li><li>${CORE.SHIFT}시간이 지나면 탐정이 바뀐다. 깨어 있는 사람에게는 묻고, 돌이 된 사람은 살핀다.</li><li>단서는 <b>수첩</b>에 쌓인다. <b>추리표</b>에서 아닌 것을 지운다.</li><li>${['', '한', '두', '세', '네'][CORE.TURNS]} 번의 교대 동안, 또는 ${['', '첫', '두', '세', '네'][CORE.TURNS]} 번째 교대가 끝난 뒤에 <b>지목</b>한다. 기회는 한 번이다.</li></ol>
     <div class="mini" role="img" aria-label="화면에서 지금 할 일, 남은 시간, 단추가 있는 자리"><span class="a">지금 할 일</span><span class="b">남은 시간</span><span class="c"><s>수첩 · 추리표 · 지목</s><s>수첩 · 추리표(지목)</s></span></div></div>`;
   const HOW = () => ({ cls:'how', html:`<h2>가이드</h2>${how()}`, go:'수사 시작' });
   function openStory(){ const page = () => card('이야기', STORY.intro.map(p => `<p>${p}</p>`).join(''), [], { cls:'board', back:openRules }); if (!theCine()){ page(); return; } shut(); opening(ok => { LINK.setHour(state.hour); LINK.setShift(state.phase === 'final' ? 'blue' : active(state), false); toZone(); ok ? openRules() : page(); }); }
