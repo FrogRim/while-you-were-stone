@@ -1,6 +1,6 @@
 {
  "version": 1,
- "bytes": 3925509,
+ "bytes": 4015706,
  "rule": "loop/music은 start~end가 정확히 한 바퀴로 되도는 소리다. 가장 쉬운 길: AudioBufferSourceNode.loop=true, loopStart=start, loopEnd=end, 재생은 offset=start부터(짧은 페이드 인). xfade로 이을 때는 선형(equal-gain) 곡선을 쓴다. 새 소리를 T-xfade에 offset=start-xfade로 켜고 T까지 0→1, 옛 소리는 1→0. m_open_a/b/c: 72BPM 3/4, 한 마디 2.5초. start에서 센 2.5초 눈금 T에서 위 방법으로 다음 토막으로 넘어간다. m_open_end는 T에 offset 0으로 켜고 옛 토막을 T부터 1초에 걸쳐 끈다.",
  "cues": {
   "amb_blue": {
@@ -359,6 +359,38 @@
    "sec": 1.1,
    "gain": 1.0,
    "note": "시간이 줄어듦. 태엽 톱니 세 번과 작은 쇠 울림",
+   "hz": 44100
+  },
+  "crank": {
+   "file": "crank.mp3",
+   "kind": "one",
+   "sec": 2.4,
+   "gain": 0.8,
+   "note": "헛도는 손잡이. 축이 물리지 않아 가볍게 덜걱거리며 돈다",
+   "hz": 24000
+  },
+  "chalk": {
+   "file": "chalk.mp3",
+   "kind": "one",
+   "sec": 2.2,
+   "gain": 0.55,
+   "note": "벽에 분필로 글씨를 쓴다. 짧은 획 여섯",
+   "hz": 44100
+  },
+  "write": {
+   "file": "write.mp3",
+   "kind": "one",
+   "sec": 2.2,
+   "gain": 0.4,
+   "note": "깃펜으로 적는다. 종이 위의 잔 긁힘",
+   "hz": 44100
+  },
+  "winch": {
+   "file": "winch.mp3",
+   "kind": "one",
+   "sec": 2.4,
+   "gain": 0.75,
+   "note": "도르래가 제대로 돈다. 묵직한 나무 축과 밧줄",
    "hz": 44100
   }
  },
