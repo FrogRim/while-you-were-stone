@@ -1,6 +1,6 @@
 {
  "version": 1,
- "bytes": 4015706,
+ "bytes": 4030587,
  "rule": "loop/music은 start~end가 정확히 한 바퀴로 되도는 소리다. 가장 쉬운 길: AudioBufferSourceNode.loop=true, loopStart=start, loopEnd=end, 재생은 offset=start부터(짧은 페이드 인). xfade로 이을 때는 선형(equal-gain) 곡선을 쓴다. 새 소리를 T-xfade에 offset=start-xfade로 켜고 T까지 0→1, 옛 소리는 1→0. m_open_a/b/c: 72BPM 3/4, 한 마디 2.5초. start에서 센 2.5초 눈금 T에서 위 방법으로 다음 토막으로 넘어간다. m_open_end는 T에 offset 0으로 켜고 옛 토막을 T부터 1초에 걸쳐 끈다.",
  "cues": {
   "amb_blue": {
@@ -391,6 +391,14 @@
    "sec": 2.4,
    "gain": 0.75,
    "note": "도르래가 제대로 돈다. 묵직한 나무 축과 밧줄",
+   "hz": 44100
+  },
+  "out": {
+   "file": "out.mp3",
+   "kind": "one",
+   "sec": 1.8,
+   "gain": 0.5,
+   "note": "멀리서 등대 불이 꺼진다. 불꽃이 한 번 숨을 내쉬고 심지가 식는다",
    "hz": 44100
   }
  },
